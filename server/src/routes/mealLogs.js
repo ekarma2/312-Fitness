@@ -3,7 +3,6 @@ const pool = require('../db');
 
 const router = express.Router();
 
-// GET /api/meal-logs?user_id=1
 router.get('/', async (req, res) => 
     {
   const { user_id } = req.query;
@@ -22,7 +21,7 @@ router.get('/', async (req, res) =>
   }
 });
 
-// POST /api/meal-logs
+
 router.post('/', async (req, res) => 
   {
   const { user_id, meal_name, calories, protein_g, logged_on } = req.body;
@@ -45,7 +44,7 @@ router.post('/', async (req, res) =>
   }
 });
 
-// PUT 
+
 router.put('/:id', async (req, res) => 
   {
   const id = Number(req.params.id);
@@ -74,7 +73,7 @@ router.put('/:id', async (req, res) =>
   }
 });
 
-// DELETE 
+
 router.delete('/:id', async (req, res) => {
   const id = Number(req.params.id);
   const { user_id } = req.query;

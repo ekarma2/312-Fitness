@@ -2,6 +2,7 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const pool = require('./db');
+const workoutPlanRoutes = require('./routes/workoutPlans');
 
 const app = express();
 
@@ -24,6 +25,7 @@ app.get('/api/health', async (req, res) =>
 
 // Routes
 app.use('/api/meal-logs', require('./routes/mealLogs'));
+app.use('/api/workout-plans', require('./routes/workoutPlans'));
 
 // Start server
 const port = process.env.PORT || 5000;
