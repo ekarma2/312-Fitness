@@ -25,12 +25,8 @@ app.get('/api/health', async (req, res) =>
 
 // Routes
 app.use('/api/meal-logs', require('./routes/mealLogs'));
-app.use('/api/goals', require('./routes/goals'));
 app.use('/api/workout-plans', require('./routes/workoutPlans'));
-app.use('/api/videos', require('./routes/videos'));
-app.use('/api/folders', require('./routes/folders'));
-
-
+app.use('/api/goals', require('./routes/goals'));
 
 // Start server
 const port = process.env.PORT || 5000;

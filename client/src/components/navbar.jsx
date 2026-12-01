@@ -2,7 +2,7 @@
 //   currentPage - the page being shown, so we can highlight its link
 //   onNavigate  - a function to call when a link is clicked
 function Navbar({ currentPage, onNavigate }) {
-  const pages = ['Home', 'Workouts', 'Meals'];
+  const pages = ['Home', 'Workouts', 'Goals', 'Progress', 'Meals'];
 
   return (
     <nav className="navbar">
