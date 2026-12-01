@@ -1,7 +1,8 @@
 CREATE TABLE IF NOT EXISTS workout_plans
 (
   id SERIAL PRIMARY KEY,
-  name VARCHAR(100) NOT NULL,(goal IN ('weight_loss', 'muscle_gain', 'recovery')),
+  name VARCHAR(100) NOT NULL,
+  goal VARCHAR(20) NOT NULL CHECK (goal IN ('weight_loss', 'muscle_gain', 'recovery')),
   workout_type VARCHAR(15) NOT NULL,
   difficulty VARCHAR(15) NOT NULL,
   equipment VARCHAR(100) NOT NULL,
@@ -9,6 +10,7 @@ CREATE TABLE IF NOT EXISTS workout_plans
 );
 
 CREATE TABLE IF NOT EXISTS plan_days
+(
   plan_id INTEGER NOT NULL REFERENCES workout_plans(id),
   day_number INTEGER NOT NULL CHECK (day_number BETWEEN 0 AND 6),
   exercise VARCHAR(100) NOT NULL,
