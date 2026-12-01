@@ -27,6 +27,7 @@ app.get('/api/health', async (req, res) =>
 app.use('/api/meal-logs', require('./routes/mealLogs'));
 app.use('/api/goals', require('./routes/goals'));
 app.use('/api/workout-plans', require('./routes/workoutPlans'));
+app.use('/api/videos', require('./routes/videos'));
 
 
 // Start server
