@@ -2,7 +2,6 @@ const express = require('express');
 const pool = require('../db');
 const router = express.Router();
 
-// Get all plans 
 router.get('/', async (req, res) => {
   const { goal } = req.query;
 
@@ -23,7 +22,6 @@ router.get('/', async (req, res) => {
   }
 });
 
-// get a workout plan with each of its days
 router.get('/:id', async (req, res) => {
   const id = Number(req.params.id);
   if (!Number.isInteger(id)) {
@@ -44,7 +42,14 @@ router.get('/:id', async (req, res) => {
       [id]
     );
 
-    res.json({ ...plan.rows[0], days: days.rows });
+    const meals = await pool.query(
+      `SELECT day_number, breakfast, lunch, dinner, snack, calories, protein_g
+         FROM meal_plan_days
+        WHERE plan_id = $1
+        ORDER BY day_number`,
+      [id]
+    );
+    res.json({ ...plan.rows[0], days: days.rows, meals: meals.rows });
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: 'Server error' });
