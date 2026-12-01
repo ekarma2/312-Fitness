@@ -1,0 +1,17 @@
+CREATE TABLE IF NOT EXISTS video_folders
+(
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER NOT NULL,
+  name VARCHAR(50) NOT NULL,
+  is_favorites BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  UNIQUE (user_id, name)
+);
+
+CREATE TABLE IF NOT EXISTS folder_videos
+(
+  folder_id INTEGER NOT NULL REFERENCES video_folders(id) ON DELETE CASCADE,
+  video_id INTEGER NOT NULL REFERENCES videos(id) ON DELETE CASCADE,
+  added_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  PRIMARY KEY (folder_id, video_id)
+);

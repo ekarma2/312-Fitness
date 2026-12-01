@@ -28,6 +28,8 @@ app.use('/api/meal-logs', require('./routes/mealLogs'));
 app.use('/api/goals', require('./routes/goals'));
 app.use('/api/workout-plans', require('./routes/workoutPlans'));
 app.use('/api/videos', require('./routes/videos'));
+app.use('/api/folders', require('./routes/folders'));
+
 
 
 // Start server
